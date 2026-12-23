@@ -38,6 +38,4 @@ settings are in the song list, left panel, MODS, FLUX.
 - its a prototype, i built it from the trailer and screenshots so stuff will be different from the real one
 - if something is broken open an [issue](https://github.com/Cambrel/flux-prototype/issues) and add `Logs/_latest.log` from your Beat Saber folder
 
-not made by or connected to Beat Games or Meta. no files from the real flux are in it. made with help from AI (Claude).
-
-want to change something in the code? look at [DEVELOPING.md](DEVELOPING.md). license is MIT, the sounds in `intro/samples` are CC0.
+not made by or connected to Beat Games or Meta. no files from the real flux are in it.
