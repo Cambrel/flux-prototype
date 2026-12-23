@@ -1,0 +1,15 @@
+bin/
+obj/
+obj-public/
+build/
+build-public/
+release/
+checks/
+shots-*/
+test/
+test-*
+__pycache__/
+*.pdb
+intro/intro.wav
+intro/sounds/
+intro/*.mp4

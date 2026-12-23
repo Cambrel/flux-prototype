@@ -1,0 +1,12 @@
+{
+  "$schema": "https://raw.githubusercontent.com/bsmg/BSIPA-MetadataFileSchema/master/Schema.json",
+  "id": "FluxPrototype",
+  "name": "FLUX PROTOTYPE",
+  "author": "cambrel",
+  "version": "0.5.0",
+  "description": "Fan-made prototype of the FLUX mode announced for Beat Saber: tether, orbs and rods on every song.",
+  "icon": "FluxPrototype.icon.png",
+  "gameVersion": "1.40.8",
+  "dependsOn": { "BSIPA": "^4.3.6", "SiraUtil": "^3.2.1", "BeatSaberMarkupLanguage": "^1.12.5", "SongCore": "^3.15.3" },
+  "loadAfter": [ "Heck", "NoodleExtensions", "Chroma", "Vivify" ]
+}

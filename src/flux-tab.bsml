@@ -1,0 +1,13 @@
+<bg>
+  <vertical horizontal-fit='PreferredSize' vertical-fit='PreferredSize' preferred-width='90' spacing='0.5'>
+    <bool-setting text='Play as FLUX' value='enabled' apply-on-change='true' hover-hint='Every song becomes punches and rods'/>
+    <list-setting text='Amount of notes' value='density' options='densities' apply-on-change='true' hover-hint='Chill = fewer notes, Wild = more'/>
+    <list-setting text='Yellow wires' value='yellow' options='yellow-modes' apply-on-change='true' hover-hint='Hands far apart make the string yellow. It cuts yellow wires only, normal rods need your hands closer together'/>
+    <list-setting text='Hand colors' value='hand-colors' options='hand-color-modes' apply-on-change='true' hover-hint='From the level = your hands wear the colors of the song you play'/>
+    <list-setting text='World' value='world' options='worlds' apply-on-change='true' hover-hint='Auto = the map&apos;s own world if it has one (Lifelike), else the FLUX tunnel'/>
+    <list-setting text='Intro' value='intro' options='intro-modes' apply-on-change='true' hover-hint='The 3D intro before the song'/>
+    <list-setting text='Bare hands in menus' value='menu-hands' options='menu-hand-modes' apply-on-change='true' hover-hint='Point with your arm, pinch to pick, pinch and move to scroll'/>
+    <text text='Punch each color with the hand that wears it. Wide rings: both hands together.' font-size='3' align='Center'/>
+    <text text='Rods: cut with the beam between your hands. Yellow wires: hands far apart.' font-size='3' align='Center'/>
+  </vertical>
+</bg>

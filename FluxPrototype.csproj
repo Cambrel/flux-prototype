@@ -1,0 +1,40 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net472</TargetFramework>
+    <AssemblyName>FluxPrototype</AssemblyName>
+    <RootNamespace>FluxPrototype</RootNamespace>
+    <Version>0.5.0</Version>
+    <DefaultItemExcludes>$(DefaultItemExcludes);obj/**;obj-public/**;build/**;build-public/**;release/**;test*/**</DefaultItemExcludes>
+    <LangVersion>latest</LangVersion>
+    <Nullable>disable</Nullable>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <DebugType>portable</DebugType>
+    <Optimize>true</Optimize>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <CopyLocalLockFileAssemblies>false</CopyLocalLockFileAssemblies>
+    <NoWarn>$(NoWarn);CS0649;CS0436;MSB3277;MSB3270</NoWarn>
+    <GameDir Condition="'$(GameDir)'==''">$(HOME)/.steam/debian-installation/steamapps/common/Beat Saber</GameDir>
+    <M>$(GameDir)/Beat Saber_Data/Managed</M>
+  </PropertyGroup>
+  <!-- normal builds carry the self-test; "-p:Public=true" leaves it out, together with every trace of this computer's folders -->
+  <PropertyGroup Condition="'$(Public)' != 'true'"><DefineConstants>$(DefineConstants);FLUX_DEV</DefineConstants></PropertyGroup>
+  <PropertyGroup Condition="'$(Public)' == 'true'"><DebugType>none</DebugType><Deterministic>true</Deterministic><PathMap>$(MSBuildProjectDirectory)=/flux</PathMap></PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3" PrivateAssets="all" />
+    <PackageReference Include="Krafs.Publicizer" Version="2.2.1" PrivateAssets="all" />
+    <Publicize Include="Main;GameplayCore;HMUI;DataModels;SegmentedControl;VRUI" IncludeCompilerGeneratedMembers="false" />
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="$(M)/Main.dll;$(M)/GameplayCore.dll;$(M)/BeatmapCore.dll;$(M)/DataModels.dll;$(M)/HMLib.dll;$(M)/HMUI.dll;$(M)/SegmentedControl.dll;$(M)/HMRendering.dll;$(M)/VRUI.dll;$(M)/VRUI.Interfaces.dll;$(M)/Core.dll;$(M)/Colors.dll;$(M)/GameInit.dll;$(M)/Rendering.dll;$(M)/BGLib.*.dll;$(M)/BeatSaber.ViewSystem.dll;$(M)/BeatSaber.GameSettings.dll;$(M)/BeatSaber.Settings.dll;$(M)/Interactable.dll;$(M)/AdditionalContentModel.Interfaces.dll;$(M)/PlatformUserModel.dll;$(M)/Zenject.dll;$(M)/Zenject-usage.dll;$(M)/IPA.Loader.dll;$(M)/SaberTrail.dll;$(M)/Tweening.dll;$(M)/Transitions.dll;$(M)/BeatSaber.Init.dll;$(M)/MediaLoader.dll;$(M)/BeatSaber.TrackDefinitions.dll;$(M)/netstandard.dll;$(M)/Unity.TextMeshPro.dll;$(M)/UnityEngine.dll;$(M)/UnityEngine.*Module.dll;$(M)/UnityEngine.UI.dll;$(M)/UnityEngine.SpatialTracking.dll" Private="false" />
+    <Reference Include="$(GameDir)/Libs/0Harmony.dll;$(GameDir)/Libs/Newtonsoft.Json.dll;$(GameDir)/Libs/Hive.Versioning.dll" Private="false" />
+    <Reference Include="$(GameDir)/Plugins/BSML.dll;$(GameDir)/Plugins/SiraUtil.dll;$(GameDir)/Plugins/SongCore.dll" Private="false" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Remove="tools/**" />
+    <EmbeddedResource Include="manifest.json" LogicalName="FluxPrototype.manifest.json" />
+    <EmbeddedResource Include="assets/hand.bin" LogicalName="FluxPrototype.hand.bin" />
+    <EmbeddedResource Include="src/flux-tab.bsml" LogicalName="FluxPrototype.flux-tab.bsml" />
+    <EmbeddedResource Include="assets/intro.wav" LogicalName="FluxPrototype.intro.wav" />
+    <EmbeddedResource Include="src/icon.png" LogicalName="FluxPrototype.icon.png" />
+  </ItemGroup>
+</Project>
